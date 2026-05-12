@@ -1,0 +1,213 @@
+THIS PROJECT DEMONSTRATES DATA STRUCTURE AND ALGORITHM COVERING
+- Non-Linear Data Structures: Designing a TreeNode class for hierarchical data.
+- Recursive Algorithms: Coding insertion, search, and complex deletion logic.
+- Tree Traversals: Implementing In-order, Pre-order, and Post-order traversal algorithms.
+
+A Tree is a hierarchical data structure used to represent relationships between data points. Unlike an array or a
+linked list, which are linear (organized in a straight line), a tree branches out, similar to an inverted natural
+tree or a family genealogy chart. A tree represents its data in nodes.
+
+The concept of trees is being used in:
+1. File System: Folders contain subfolders and files (directory tree)
+
+2. HTML DOM (Document Object Model): Element containing multiple elements
+   The browser represents an HTML document as a tree structure where each HTML element
+   is a node, containing child elements (e.g., <div> containing <p> containing <span>).
+
+3. Database Indexing:
+   B-trees and B+ trees are used to narrow down searches efficiently.
+   Example: Searching for ID = 42 in a B-tree index avoids scanning all rows.
+
+4. DNS (Domain Name System): DNS reads from right to left (root → TLD → domain → subdomain):
+   DNS uses a hierarchical tree structure to resolve domain names to IP addresses.
+
+   Example: 'www.example.com.ng' is resolved from right to left:
+       Step 1: Query the ROOT server (.)
+       Step 2: Root directs to .ng TLD (Top-Level Domain) server
+       Step 3: .ng server directs to com.ng server
+       Step 4: com.ng server directs to example.com.ng server
+       Step 5: example.com.ng server returns IP address for www
+
+   This hierarchical narrowing prevents needing to know all domain names globally.
+
+                       ROOT (.)
+                        |
+               +--------+--------+
+               |        |        |
+              .com     .ng      .org
+                        |
+                   +---+---+
+                   |       |
+                 com.ng   edu.ng
+                   |
+               +---+---+
+               |       |
+           example   test
+           .com.ng   .com.ng
+               |
+           +---+---+
+           |       |
+          www     mail
+
+There are categories of trees with multiple types of trees:
+1. Binary Trees: Binary Tree, Binary Search Tree (BST), Complete Binary Tree, Full Binary Tree,
+    Perfect Binary Tree, Balanced Binary Tree, Degenerate (Skewed) Tree
+2. Self-Balancing BSTs: AVL Tree, Red-Black Tree, Splay Tree, Treap, Scapegoat Tree
+3. Multi-way Trees:	B-Tree, B+ Tree, B* Tree, 2-3 Tree, 2-3-4 Tree
+4. Special Purpose:	Segment Tree, Fenwick Tree (BIT), Heap (Binary Heap), Trie (Prefix Tree), Suffix Tree,
+Cartesian Tree, R-Tree, Octree/Quadtree
+5. Other: Expression Tree, Abstract Syntax Tree (AST), Decision Tree, Merkle Tree, Spanning Tree
+
+Our focus is on Binary Trees.
+What is a Binary Tree? A Binary Search Tree is a binary tree with the BST Property:
+For every given node:
+- All nodes in the given node's left subtree have keys less than the given node key
+- All nodes in the given node's right subtree have keys greater than the given node key
+- Both left and right subtrees are also BSTs
+- There should not be duplicate key.
+- There should be a maximum of 2 children per node, left and right.
+
+What is a Node?
+A Node is the basic building block of a data structure, meaning that as small as it is, it contains everything it
+needs to become a large structure. If a tree is a map, a node is a city on that map and if a tree is a family tree,
+a node is a person in the family.
+
+Node consist of
+1. The State (The 'What'). What is the piece of information this node holds?
+    This is the internal data or "payload" the node carries. It is the reason the node exists in your system.
+    Without the data, the node has no purpose. You don't build a tree just to have a tree; you build it to store
+    something.
+    Example: int data; or String title;. In a BST, the state is used as the key to decide where the node belongs.
+
+2. The Relationship (The 'Who'): Who are the other nodes this specific node is connected to?
+    These are the references (pointers) a node holds to other nodes. In a BST, these connections are "directional"
+    and "conditional." This is where you specify the Left Child which connects to a node with a smaller state
+    value and the Right Child which connects to a node with a larger state value.
+    Example: Node left; and Node right;. These remain null until a relationship is established.
+
+3. The Position (The 'Where'): Where does this node sit in the hierarchy compared to the start of the tree?
+    This is the role or rank a node holds within the hierarchy. It is not a variable you code, but a status
+    determined by its relationships. Therefore, the position of a node is entirely dependent on the relationship.
+    Example.
+    - A Root Node: When the node is the Head of the tree (No parent).
+    - A Leaf Node: When the node is at the End of a branch in a tree (No children).
+    - An Internal Node: When the node has at least one child (Has children).
+
+There are key terminologies in BST.
+- Node: Each individual data element in the tree.
+- Root Node: The very top node of the tree. It has no "parent" and is the starting point for all operations.
+- Parent Node: A node that has at least one child. A node that is an immediate predecessor.
+- Child Node: A node that branched out from a node. A node that is an immediate successor.
+- Leaf Node: A node that has no children (the "end" of a branch).
+
+- Edge: The connection or link between two nodes.
+    In-coming edge: When a node has an incoming connection/edge from its parent node
+    Out-going edge: When a node has an outgoing connection/edge to its children node
+
+- Subtree: A smaller tree tucked inside the main tree, starting from any node other than the root node.
+    - Left subtree: The subtree rooted at the left child of a given node. Contains all nodes reachable by following
+        the left edge.
+    - Right subtree: The subtree rooted at the right child of a given node. Contains all nodes reachable by following
+        the right edge.
+
+- A Branch/Path: A sequence of connected edges from one node to another node (usually from ancestor to descendant).
+    The length of a path is the number of edges traversed.
+
+- Ancestor: Any node that lies on the path from the root to a given node (excluding the node itself, including
+    the root).
+- Descendant: Any node that lies on a path downward from a given node (excluding the node itself).
+- Level/Depth: The number of edges on the path from the root to a node. The root is at level 0 (or sometimes 1).
+
+- Height:
+  Of a node: The number of edges on the longest downward path from that node to a leaf.
+  Of the tree: The number of edges on the longest path from root to the deepest leaf.
+
+- Size: The size of tree is determined by the number of nodes on the tree
+- Degree: The number of children a node has. In BST, degree can be 0, 1, or 2.
+- Internal Node: Any node that has at least one child, this includes the root node
+- External Node: Another name for a leaf node.
+- Key: The value stored in a node used for ordering (comparison).
+
+- Successor: The node with the smallest key that is larger than a given node's key.
+    If the given node has a right subtree but no left child from all parent nodes, then the root of the right subtree is the successor.
+    If the given node has a right subtree with a left child, the leftmost node which is the smallest node on the
+        left is the successor.
+    If the given node has no right subtree, then the successor is the nearest ancestor where the given node is
+        in the LEFT subtree of that ancestor. Basically, you climb up until you find an ancestor that has the
+        given node in its left side; that ancestor is the successor.
+
+- Predecessor: The node with the largest key that is smaller than a given node's key.
+    If the given node has a left subtree but no right child from all parent nodes, then the root of the left subtree is the successor.
+    If the given node has a left subtree that is a parent node, the rightmost node which is the largest node on
+        the right is the predecessor.
+    If the given node has no left subtree, then the predecessor is the nearest ancestor where the given node is
+        in the RIGHT subtree of that ancestor. Basically, you climb up until you find an ancestor that has the
+        given node in its right side; that ancestor is the predecessor.
+
+- Balance: A measure of how evenly the nodes are distributed between left and right subtrees.
+    Balanced BSTs (like AVL or Red-Black) maintain height O(log n).
+
+- Null Pointer / Sentinel: Special marker (often None or nullptr) indicating the absence of a child node.
+    Leaf nodes have two null pointers.
+
+In BST, there are 4 ways to traverse through the tree
+1. In-order: Left → Node → Right. Gets nodes in sorted order (ascending or descending)
+2. Pre-order: Node → Left → Right. For copying/cloning the tree
+3. Post-order: Left → Right → Node. For deleting the tree (children before parent)
+4. Level-order: Level by level (top to bottom, left to right). For breadth-first search
+
+
+MORE ON HEIGHT AND SIZE
+1. Size of a tree: The total number of nodes in the tree.
+              50
+             /  \
+           30    70
+          /  \     \
+        20   40     80
+       /
+      10
+
+      Count nodes: 50, 30, 70, 20, 40, 80, 10 = 7 nodes
+
+2. Height of a Tree: The number of edges on the longest path from root to the deepest leaf.
+    Note: Some textbooks define height as the number of nodes on the path. Always check which convention is used!
+              50   (level 0)
+             /  \   (edge 1)
+           30    70  (level 1)
+          /  \     \  (edge 2)
+        20   40     80 (level 2)
+       / (edge 3)
+      10 (level 3)
+
+      Longest path: 50 → 30 → 20 → 10 = 3 edges, level 3
+      Height of tree = 3
+
+3. Height of a Node: The number of edges on the longest path from that node down to a leaf in its subtree.
+              50  (height = 3)
+             /  \
+           30    70 (height = 1)
+          /  \     \
+        20   40     80 (height = 0)
+       /
+      10 (height = 0)
+
+4. Depth of a Node: The number of edges from the root to that node.
+              50  (depth = 0)
+             /  \
+           30    70 (depth = 1)
+          /  \     \
+        20   40     80 (depth = 2)
+       /
+      10 (depth = 3)
+
+5. Level of a Node: Same as depth, but often 1-indexed instead of 0-indexed.
+    Level 1:        50
+    Level 2:      30  70
+    Level 3:    20 40   80
+    Level 4:   10
+
+6. Width of a Tree: The maximum number of nodes at any level.
+    Level 1: 50        → 1 node
+    Level 2: 30, 70    → 2 nodes
+    Level 3: 20, 40, 80 → 3 nodes
+    Level 4: 10        → 1 node

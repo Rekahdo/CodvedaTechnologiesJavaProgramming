@@ -1,0 +1,47 @@
+Getting Started
+1. Get Docker installed and running
+2. Java 26 (OpenJDK) and Maven.
+3. Open terminal and head to the project directory
+4. Run docker command to add 'rekahdo-intenship-mysql-db' container
+    - docker compose up -d
+5. Run the main method in the Runner class of either the
+    'Library Management System' or 'Chat Application'
+
+NOTE:
+1. When you run 'docker compose up -d', folder named as 'rekahdo-intenship-mysql_data'
+    is created locally to save the mysql data even if the mysql container is deleted.
+    Directory -> \\wsl$\docker-desktop\mnt\docker-desktop-disk\data\docker\volumes
+2. To properly delete the mysql data, run 'docker compose down -v' from project directory
+    before deleting the mysql docker container
+3. MySQL Docker Container runs on the port number of MySQL '3306' while the localhost runs
+    on the port number '9000'
+
+
+
+
+
+
+BINARY SEARCH PROJECT
+- Visit site to test the binary search tree object
+    https://jtreenode.vercel.app/
+
+- In the Main.java class, there are methods created to make testing faster, call the insert() method to insert
+    a few nodes, then call the print() method to see the TreeNode object displayed on the console, copy the
+    whole object and paste the copied object in the website to generate the binary search tree.
+
+    Example: insert nodes, and print out the nodes
+    static void main() {
+        insert();
+        print();
+    }
+
+- You can call the delete() method to delete a node, and call the print() method to copy the TreeNode object
+    that does not contains the deleted node, paste in the website to generate a new binary search tree without
+    the deleted node
+
+    Example: insert nodes, delete the 100 node, and print out the nodes
+    static void main() {
+        insert();
+        delete(100);
+        print();
+    }

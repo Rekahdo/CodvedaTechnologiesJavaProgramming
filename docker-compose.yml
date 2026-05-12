@@ -1,0 +1,16 @@
+services:
+  internship-db:
+    image: mysql:8-oracle
+    container_name: rekahdo-internship-mysql-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: db_pass
+      MYSQL_ROOT_HOST: "%"
+    ports:
+      - "9000:3306"
+    volumes:
+      - rekahdo-internship-mysql_data:/var/lib/mysql
+      - ./init-db:/docker-entrypoint-initdb.d
+
+volumes:
+  rekahdo-internship-mysql_data:

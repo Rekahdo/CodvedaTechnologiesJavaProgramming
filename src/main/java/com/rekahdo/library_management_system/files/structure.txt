@@ -1,0 +1,33 @@
+Users{
+
+    id
+    username
+    password
+    name
+    email
+    phone
+
+}
+
+
+Books{
+
+    id
+    title
+    author
+    quantity
+    isbn
+
+}
+
+
+Transactions{
+
+    id
+    book_id (1 to M)
+    user_id (1 to M)
+    status (borrowed, returned) default borrowed
+    issue_date
+    return_date
+
+}

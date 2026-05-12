@@ -1,0 +1,18 @@
+{
+    firstName: Richard,
+    lastName: Okafor,
+    username: rekahdo,
+    password: rek,
+    balance: 50000002986000.0,
+    accountNum: 107387,
+    transactionPin: 9999
+},
+{
+    firstName: John,
+    lastName: Billion,
+    username: jbgold,
+    password: jb,
+    balance: 2010000.0,
+    accountNum: 644798,
+    transactionPin: 8888
+},

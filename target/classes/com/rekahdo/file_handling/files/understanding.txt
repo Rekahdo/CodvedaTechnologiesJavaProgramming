@@ -1,0 +1,131 @@
+Stream is a sequence of data. Meaning they move on a path.
+
+Types of Streams in Java:
+- Collection Stream:
+- I/O Stream
+
+What are they?
+- The Collection stream serves as a data processor, meaning that they define how data is processed, e.g. filtered, sorted, mapped or calculated. They contain all the logic and maths that are used in processing data.
+- The I/O Stream serves as a data pipe, meaning that it opens a path to move data from a source to a destination. by opening a connection to the data source, takes the data from the source, opens another connection to the destination and carries that data to the destination. Basically, it the same analogy of how water flow through a pipe in a house. There is the source of that water (tank), a pipe (I/O Stream) and the destination (kitchen, bathroom etc).
+
+
+Where is the data stored
+- In collection stream, they are stored in the app, in lists, Arrays etc. e.g Arraylist, HashSet etc.
+- In I/O Stream, they are stored outside the app, in files or the web (image, audio, video, pdf, .txt, .java, .html, .docx etc.)
+
+
+How are they processed
+- In collection stream, the Stream API in functional programming enables you process data instead of having to write the logic and math to process the data yourself.
+- In I/O Stream, there are classes created for specific purposes but what you want to achieve would determine what class to use. So instead of writing the logic that opens the connection to both the source and destination, then write the logic to read and write the data to a file, you make use of this class.
+
+
+There are types of the I/O Stream
+1. File Stream: A file on your local storage. E.g using FileInputStream class
+2. Socket Stream: The Internet/Network. E.g using socket.getInputStream()
+3. Standard I/O Stream: Your Keyboard. E.g System.in been used in Scanner class
+4. Byte Array Stream: Computer Memory. E.g using ByteArrayInputStream class
+
+
+1. File Stream (The Hard Drive Pipe (ROM))
+This is the most common one you’ll use. It connects your program to the Physical Storage of the computer.
+- What it does: Reads or writes actual files (songs, photos, text documents) saved on the disk.
+- Use Case: Saving a user's profile settings to settings.txt or reading music.mp3 to play it.
+- Key Classes: FileInputStream / FileOutputStream.
+
+2. Socket Stream (The Internet Pipe)
+In full-stack development, this is your "Network" connection. It connects your program to another computer over a network (like the Internet or a Local Area Network).
+- What it does: Moves data between two different machines. When you download a file from a website, you are reading from a Socket Stream.
+- Use Case: A Chat App sending a message from John to Richard, or a Web Browser requesting a page from a server.
+- Key Classes: Accessed via socket.getInputStream() and socket.getOutputStream().
+
+3. Standard Stream (The User Pipe)
+This connects your program to the Operating System's standard input/output. It’s the direct line between the human and the code.
+- What it does: It handles the basic interaction with the console/terminal.
+- Use Case: System.in for reading what the user types into the keyboard. System.out for Printing text to the screen for the user to see.
+- Key Classes: System.in, System.out, System.err.
+
+4. Byte Array Stream (The Memory Pipe (RAM))
+This one is unique because it stays inside the RAM. It doesn't go to the disk or the internet. It treats a piece of memory (an array of bytes) as if it were a file.
+- What it does: It allows you to "pipe" data into a byte array. This is very useful for "testing" or "pre-processing" data before sending it elsewhere.
+- Use Case: You have an image in memory, and you want to compress it or change its format before saving it to a file. You use a ByteArrayOutputStream to hold the data while you work on it.
+- Key Classes: ByteArrayInputStream / ByteArrayOutputStream.
+
+
+IN THIS PROJECT, THE RIGHT STREAM TO GO FOR IS THE FILE STREAM BECAUSE WE ARE WORKING WITH FILE ON THE LOCAL DISK
+
+
+File Stream is of 2 types
+1. Byte Stream: stores and handle data in a binary format. E.g 0's and 1's. For images, audios, videos, PDFs
+2. Character Stream: stores and handle data in Unicode character. A, B, C, $, #, & etc. For .txt, .java, .html etc.
+
+
+Note, all I/O Stream are Byte Stream, but not all I/O Stream are Character Stream, only a few provide implementation to convert them as Byte Stream into Character Stream.
+So which of them have their own implementation of the Character Stream?
+1. File Streams: Has its own Implementation
+Files are used for text so often that Java created specific character-based classes just for them.
+- Byte Version: FileInputStream / FileOutputStream
+- Character Version: FileReader / FileWriter
+- Note: These are convenience classes. Under the hood, they automatically create a bridge to the file.
+
+2. Byte Array Streams: Has its own Implementation (with a name change)
+When you want to treat a piece of memory as text, you aren't using a "Byte Array" anymore—you are using a Character Array.
+- Byte Version: ByteArrayInputStream / ByteArrayOutputStream
+- Character Version: CharArrayReader / CharArrayWriter
+- The Difference: Instead of a byte[], these work with a char[]. This is perfect if you are building a text editor and want to hold the text in memory.
+
+3. Socket Streams: Uses a "Bridge" (No direct class)
+Sockets are unique. Because the internet is a wild place where data can be in many different languages (UTF-8, UTF-16, etc.), Java does not provide a "SocketReader" class.
+- The Process: You must use the InputStreamReader.
+- Why? This bridge allows you to explicitly tell Java the encoding (e.g., "This socket is sending Chinese characters in UTF-8").
+- The Code: new InputStreamReader(socket.getInputStream(), "UTF-8");
+
+4. Standard Streams: Uses a "Bridge" (No direct class)
+Just like sockets, your keyboard (System.in) and console (System.out) don't have their own specialized character classes like "StandardReader."
+- The Process: You almost always wrap System.in in a Scanner or a BufferedReader.
+- Fun Fact: System.out is actually a PrintStream. It is a special type of Byte Stream that has extra "powers" to print characters easily, which is why you can do System.out.println("Hello") without a bridge!
+
+
+QUICK TIP: Any file that can't be opened properly in a text editor is a binary file, meaning that you would use byte stream to read or write the file, but if can be opened properly in a text editor as plain text that is human-readable, then character stream should be used to read and write the file.
+
+
+Note, both file streams implementation perform the Java IO operations which is to read and write data.
+- Reading enables you to read the content of a file
+- Writing enables you to write data to a file
+
+In Byte stream, to read data, InputStream is used, but to write data, OutputStream is used.
+There are also multiple implementation for both operations, the InputStream and OutputStream operation
+and what you want to achieve would determine which implementation to use
+- InputStream: https://docs.oracle.com/javase/8/docs/api/java/io/InputStream.html
+- OutputStream: https://docs.oracle.com/javase/8/docs/api/java/io/OutputStream.html
+
+In Character stream, to read data, Reader is used, but to write data, Writer is used.
+There are also multiple implementation of both operation, the Reader and Writer operation
+and what you want to achieve would determine which implementation to use
+- Reader: https://docs.oracle.com/javase/8/docs/api/java/io/Reader.html
+- Writer: https://docs.oracle.com/javase/8/docs/api/java/io/Writer.html
+
+What are the implementation for both Byte Stream and Character Stream
+Byte Streams (Binary Data): InputStream and OutputStream implementation for files
+- FileInputStream: Reads whole raw bytes from a file.
+- FileOutputStream: Writes whole raw bytes to a file.
+- BufferedInputStream (Advanced FileInputStream): Adds buffering to byte reading in chunks
+- BufferedOutputStream (Advanced FileOutputStream): Adds buffering to byte writing in chunks
+
+Character Streams (Text Data): Reader and Writer implementation for files
+- FileReader: Reads characters from a text file (handles Unicode)
+- FileWriter: Writes characters to a text file (copy, move file to a location)
+- BufferedReader (Advanced FileReader): Reads text efficiently with line-by-line capability (readLine())
+- BufferedWriter (Advanced FileWriter): Writes text efficiently
+
+
+The problem before Buffered was introduced
+Problem: When using the non buffered implementations, when you make a read call to the System, the hard drive has to spin multiple times by spinning once for each character in the file. Let take for instance, you have a file that contains either a binary or character data, e.g "hello world", the hard drive would spin once for each character in the file. So if your file contained 16000 character, the hard drive would spin 16000 times which is alot of work or strain on the hard drive and can cause it to burn out and this is vice-verse to writing, writing one character at a time. To fix this, the buffered implemented was introduced.
+
+Solution: If the file contains 16000 characters, and you make a buffered read call to the System, the first call would spin the hard drive once but store one byte of data containing about 8000 characters in the RAM, and return a single character from the RAM to the program that made the call. Then, the next 7999 calls to the System wouldn't call the hard drive but head to the RAM to get the remaining 7999 characters. The next call to the System would only call the hard drive when there is no more character found in the RAM, then this would return another 8000 characters to the RAM. This approach limit the work load of the hard drive.
+
+Think of it like this, without buffered, you ship 1 item at a time but with buffered, you ship a tanker containing items.
+
+
+Since the task is on reading and writing a text file, we have understood the efficiency in using the buffered implementation, and we don't need multiple connection per thread, we'd focus on I/O Stream BufferedReader and BufferedWriter of Character Stream implementation instead:
+- To Read a file: BufferedReader reader = new BufferedReader(new FileReader("file-path"));
+- To Write to a file : BufferedWriter writer = new BufferedWriter(new FileWriter("file-path"));

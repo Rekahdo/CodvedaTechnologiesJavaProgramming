@@ -1,0 +1,163 @@
+THIS PROJECT DEMONSTRATES NETWORK PROGRAMMING AND CONCURRENCY
+
+I/O Stream are of multiple types and one of them is the Socket Stream (aka TCP Sockets)
+TCP stands for Transmission Control Protocol
+
+The Concept of socket stream is covered under Network Programming
+
+What is a socket stream?
+Socket Stream is a continuous flow of data between two nodes on a network. These nodes are computers
+connected to each other over a network. Once a connection is established between this two computers, they can
+continuously send data back and forth to each other until the connection is closed. The connection can be
+established by one computer and can also be closed by one computer.
+
+Think of it like a phone call, person-a can initiate a call with person-b, similarly, person-b can initiate a
+call with person-a, but when a call has been answered by the other persons, the connection becomes established,
+and both people can exchange information with each other until the connection is closed.
+
+Remember that the Socket Stream is a byte stream, meaning that the data it sends is in binary format and the byte
+stream performs 2 operations, the read and the write operation. Therefore, the Socket Stream can read data from a
+computer and can write data to a computer, but only if they are connected over the same network.
+
+Example. Computer-A is connected to Computer-B, Computer-A write a message to Computer-B, Computer-B reads the
+message Computer-A write to it, Computer-B write its message to Computer-A, Computer-A reads the message and this
+back and forth communication continues until the connection is closed from a computer.
+
+Now, to read and write data in a socket stream, there are 2 types of socket streams been used:
+1. The Input Stream (socket.getInputStream()): This is used to read sent data from a computer.
+    This receives data from a computer over the same network
+2. The Output Stream (socket.getOutputStream()): This is used to write data to be sent to a computer.
+    This sends data to a computer over the same network.
+
+Since Socket Stream is a byte stream, it sends binary data and which is used for images, audios, videos,
+PDFs, etc. Basically, anything that is not raw text is sent and received with byte stream. If you want to
+write (send) and read (receive) text instead, Java doesn't provide a wrapper class for Socket Stream to convert
+itself as byte stream to a character stream, but rather, Java provides an implementation from the Writer and
+Reader class that converts a byte stream into a character stream. These implementations are usually referred to
+as bridge classes, because the act as a bridge that connects two different worlds, Byte and Character
+
+To convert socket.getInputStream() into a character stream, InputStreamReader from the Reader class is been used
+for reading, while to convert socket.getOutputStream() into a character stream, OutputStreamWriter from the Writer
+class is been used for writing. E.g. new InputStreamReader(socket.getInputStream(), "UTF-8")
+
+Now, because of the issue of sending only one character at a time, we have to wrap the Reader or Writer
+implementation in a buffered reader or writer implementation.
+E.g. BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), "UTF-8"))
+E.g. BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream(), "UTF-8"))
+
+By doing this, when Computer-A sends a character stream containing many characters, the first time the message
+is sent to Computer-B, about 8000 characters is sent, so instead of sending and receiving one character at a time
+for both OutputStreamWriter and InputStreamReader Streams, it sends and receives about 8000 characters when
+BufferedWriter and BufferedReader are been used.
+
+While using the BufferedWriter might be a good idea, but it is not effective in terms of text based chat.
+With BufferedWriter, you must manually add a line break using writer.newLine() and manually call writer.flush()
+to push the data out of the buffer to be sent out. Instead of the BufferedWriter, PrintWriter is being used.
+When PrintWriter is being initialized with 'auto-flush' enabled, it automatically sends the data and handles
+the new line whenever you call writer.println();
+
+BufferedWriter VS PrintWriter
+
+BufferedWriter{
+
+    This is the "old-school" way. It is very efficient but requires you to be very explicit about line breaks
+    and pushing data through the pipe.
+
+    try {
+        // 1. Create the stack
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+
+        // 2. Write the data
+        writer.write("Hello Computer B!");
+
+        // 3. YOU MUST DO THIS: Add a new line or readLine() on the other side will hang
+        writer.newLine();
+
+        // 4. YOU MUST DO THIS: Push the data out of the 8KB buffer immediately
+        writer.flush();
+
+    } catch (IOException e) {
+        // You are FORCED to catch this if the connection drops
+        e.printStackTrace();
+    }
+
+    NOTE
+    - accepts only Strings or Chars Data Types
+    - Always catch IOException
+
+}
+
+PrinterWriter{
+
+    This is generally preferred for chat apps because it feels more like System.out.println and handles
+    the "flushing" for you automatically.
+
+    // The 'true' argument enables "Auto-Flush"
+    try (PrintWriter writer = new PrintWriter(socket.getOutputStream(), true)) {
+
+        // 1. Write AND adds a new line AND flush all in one command
+        writer.println("Hello Computer B!");
+
+        // 2. You can also easily send other data types
+        writer.println(100);
+        writer.println(true);
+
+    } catch (Exception e) {
+        // PrintWriter usually swallows IOExceptions,
+        // so you might not even reach this catch block unless the setup fails.
+    }
+
+    NOTE
+    - accepts only Strings, Ints, Objects, etc. Data Types
+    - Swallows errors (use checkError())
+
+}
+
+Now that we've gotten to this stage, for reading sent data, we will make use of BufferedReader, but for writing
+data, will make use of PrintWriter
+E.g. BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+     PrintWriter writer = new PrintWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true);
+     OR
+     PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+
+Now, let's understand the connection architecture. The Architecture of Socket Connection: A Tale of Two Endpoints
+For two computers to exchange information over a network, they must establish a dedicated communication path.
+This is achieved through the use of Sockets.
+
+1. The "Endpoints" Concept
+A socket is not the connection itself; rather, it is one endpoint of a two-way communication link.
+For a successful conversation to happen, there must be a socket on both ends of the "pipe."
+- Computer A has a socket.
+- Computer B has a socket.
+The Connection is the virtual bridge that exists between these two specific sockets.
+
+2. Initiation: The "Handshake"
+Communication is always initiated by one side, but it requires the cooperation of the other
+- The Listener (Server): One computer must have a socket that is "bound" to a specific port and is actively
+    "listening" for someone to knock on the door.
+- The Initiator (Client): The second computer creates a socket and "connects" to the IP address and Port of
+    the listener.
+
+So if Computer A (Client) needs to connect to Computer B (Server), Computer A need the direct address to
+Computer B. This address comprises the IP Address of to the Computer and the Port number to the program
+in that Computer. Once the listener "accepts" the connection, the two sockets are officially linked.
+At this point, the distinction between "Client" and "Server" often fades away because both sides can now
+read and write data equally.
+
+THE ISSUE
+Imagine we have a server and 5 clients. The server uses a socket stream that locks a thread while handling a
+client request. Because of this, every other client has to wait for one client to finish completely before
+another client can access the server. This leads to poor performance, delays, and effectively serial
+processing instead of concurrent handling.
+
+To fix this in Java IO, you would have to create a new thread for each connection, although, doing is not
+efficient because if you had 100,000 users trying to connect to the server to perform a tax, that means
+you would also have 100,000 threads running at a time and most computers are not built to handle this amount
+of threads at a time. You could also create a specific amount of thread pool,
+maybe 200 "Executors.newFixedThreadPool(200)". Only 200 clients can be processed at a time, but the 99,800
+clients still wait with blocked threads if each task is long-lived
+
+
+So the solution to this is Java NIO. Java NIO with Selector allows a single thread to monitor thousands of
+connections, but we wouldn't use this approach but create multiple virtual thread for each connection.
+This is a lightweight thread and is not heavy on the RAM.

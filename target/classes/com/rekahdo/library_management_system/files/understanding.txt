@@ -1,0 +1,43 @@
+THIS PROJECT DEMONSTRATES JAVA DATABASE CONNECTIVITY, RELATIONAL DATABASE DESIGN AND PERSISTENCE
+
+When connecting a Java program to a database, we need to create a communication/connection between the program
+and the database. Java has its own API that creates this connection to a database, and it's called JDBC which
+stands for Java Database Connectivity. Now, every database provider (e.g. MySQL, PostgreSQL, Oracle, etc.)
+provides its own JDBC driver that implements Java's JDBC API.
+
+The database instructed to use in this task is the MySQL database. Therefore, the database driver to use in this
+task is MySQL driver called MySQL Connector/j.
+
+When working with JDBC in our Java program, there are 6 essential steps
+1. Provide the database driver
+2. Establish the connection
+3. Create a Statement object
+4. Execute the query
+5. Process the result
+6. Close the connection
+
+PROVIDE THE DATABASE DRIVER
+Instead of using the MySQL Connector/j .jar file, the dependency has been loaded into our project pom.xml.
+
+ESTABLISH THE CONNECTION
+The DriverManager.getConnection(url, user, password) accepts 3 values
+1. URL: consist of the
+    - Protocol (jdbc): This tells Java "We are using the Java Database Connectivity API."
+    - Sub-protocol (:mysql): This tells Java to look for the MySQL Connector/J dependency i added
+        to my pom.xml.
+    - Hostname (://localhost): Since the database is running in Docker on my laptop, i must use localhost
+        (or 127.0.0.1).
+    - The External Port (:9000): This match the left side of the ports mapping in my docker-compose.yml file.
+        The left port communicates with my laptop, the right port communicates within Docker itself
+    - Database (/task_db): This is my database name and matchs the MYSQL_DATABASE variable in my Docker file.
+2. user: MySQL user - default is 'root' if not specified
+3. password: 'db_pass' specified in the docker-compose.yml file
+Example: DriverManager.getConnection("jdbc:mysql://localhost:9000/task_db", "root", "db_pass")
+
+CREATE A STATEMENT OBJECT
+
+EXECUTE THE QUERY
+
+PROCESS THE RESULT
+
+CLOSE THE CONNECTION
